@@ -19,13 +19,39 @@
   }
 }
 
+@keyframes slideOutToRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slideOutToBottom {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
 .animate-slide-in {
   animation: slideInFromRight 0.35s ease-out;
 }
 
-/* Mobile-specific animation */
+.animate-slide-out {
+  animation: slideOutToRight 0.35s ease-out;
+}
+
+/* Mobile-specific animations */
 @media (max-width: 768px) {
   .animate-slide-in {
     animation: slideInFromBottom 0.35s ease-out;
+  }
+  
+  .animate-slide-out {
+    animation: slideOutToBottom 0.35s ease-out;
   }
 }

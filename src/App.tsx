@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Routes, Route, Link, useParams, useLocation } from "react-router-dom";
 import LavendarImg from "./assets/images/Lavendar.jpg";
 import YellowFlightImg from "./assets/images/YellowFlight.png";
@@ -972,25 +972,43 @@ function App() {
   const location = useLocation();
   const [currentPage, setCurrentPage] = useState(location.pathname);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isGoingBack, setIsGoingBack] = useState(false);
+  const previousPageRef = useRef(location.pathname);
+  const pageHistoryRef = useRef<string[]>([]);
   
-        useEffect(() => {
-        if (location.pathname !== currentPage) {
-          setIsTransitioning(true);
-          const timer = setTimeout(() => {
-            setCurrentPage(location.pathname);
-            setIsTransitioning(false);
-          }, 350); // Match animation duration
-          return () => clearTimeout(timer);
-        }
-      }, [location.pathname, currentPage]);
+  useEffect(() => {
+    if (location.pathname !== currentPage) {
+      // Determine if this is a back navigation
+      // Check if we're going from a specific product back to products list
+      const isProductToProducts = currentPage.startsWith('/product/') && location.pathname === '/products';
+      // Check if we're going from products list to a specific product (forward)
+      const isProductsToProduct = currentPage === '/products' && location.pathname.startsWith('/product/');
+      
+      // For dynamic routes, treat as forward navigation unless explicitly going back to parent
+      const isBackward = isProductToProducts;
+      
+      setIsGoingBack(isBackward);
+      setIsTransitioning(true);
+      
+      const timer = setTimeout(() => {
+        setCurrentPage(location.pathname);
+        setIsTransitioning(false);
+        setIsGoingBack(false);
+      }, 350); // Match animation duration
+      
+      return () => clearTimeout(timer);
+    }
+    
+    previousPageRef.current = location.pathname;
+  }, [location.pathname, currentPage]);
   
   return (
     <div className="min-h-screen w-full bg-[#fdf3e7] relative overflow-hidden">
       <Navbar />
       <main className="w-full">
-        {/* Current page (stays visible during transition) */}
+        {/* Background page (target page when going back, current page when going forward) */}
         <div className={`absolute inset-0 ${isTransitioning ? 'z-10' : 'z-20'}`}>
-          <Routes location={{ pathname: currentPage }}>
+          <Routes location={{ pathname: isTransitioning && isGoingBack ? location.pathname : currentPage }}>
             <Route path="/" element={<Homepage />} />
             <Route path="/about" element={<About />} />
             <Route path="/products" element={<Products />} />
@@ -1002,9 +1020,24 @@ function App() {
         </div>
         
         {/* New page (slides over current page) */}
-        {isTransitioning && (
+        {isTransitioning && !isGoingBack && (
           <div className="absolute inset-0 z-30 animate-slide-in">
             <Routes location={location}>
+              <Route path="/" element={<Homepage />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/product/:id" element={<ProductPage />} />
+              <Route path="/faq" element={<FAQ />} />
+              <Route path="/reviews" element={<Reviews />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+          </div>
+        )}
+        
+        {/* Current page slides out when going back */}
+        {isTransitioning && isGoingBack && (
+          <div className="absolute inset-0 z-30 animate-slide-out">
+            <Routes location={{ pathname: currentPage }}>
               <Route path="/" element={<Homepage />} />
               <Route path="/about" element={<About />} />
               <Route path="/products" element={<Products />} />
