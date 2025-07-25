@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Routes, Route, Link, useParams, useLocation } from "react-router-dom";
 import LavendarImg from "./assets/images/Lavendar.jpg";
 import YellowFlightImg from "./assets/images/YellowFlight.png";
@@ -544,10 +544,10 @@ function Homepage() {
           </div>
                       {/* CTA Buttons */}
             <div className="flex items-center justify-center gap-6 w-full md:justify-start">
-              <Link to="/products" className="h-auto bg-[#7c4a4a] rounded-[9px] border-2 border-solid border-yellow-900 shadow-md p-4 font-black italic text-yellow-50 text-lg md:text-xl leading-tight hover:bg-[#6a3f47] transition-colors">
+              <Link to="/products" className="h-auto bg-[#7c4a4a] rounded-[12px] border-3 border-solid border-yellow-900 shadow-xl p-5 font-black italic text-yellow-50 text-xl md:text-2xl leading-tight hover:bg-[#6a3f47] hover:scale-110 hover:shadow-2xl hover:border-yellow-700 transition-all duration-300 transform">
                 Buy Now
               </Link>
-              <Link to="/about" className="h-auto bg-[#7c4a4a] rounded-[9px] border-2 border-solid border-yellow-900 shadow-md p-4 font-black italic text-yellow-50 text-lg md:text-xl leading-tight hover:bg-[#6a3f47] transition-colors">
+              <Link to="/about" className="h-auto bg-[#7c4a4a] rounded-[12px] border-3 border-solid border-yellow-900 shadow-xl p-5 font-black italic text-yellow-50 text-xl md:text-2xl leading-tight hover:bg-[#6a3f47] hover:scale-110 hover:shadow-2xl hover:border-yellow-700 transition-all duration-300 transform">
                 Learn More
               </Link>
             </div>
@@ -969,19 +969,52 @@ function Contact() {
 }
 
 function App() {
+  const location = useLocation();
+  const [currentPage, setCurrentPage] = useState(location.pathname);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  
+        useEffect(() => {
+        if (location.pathname !== currentPage) {
+          setIsTransitioning(true);
+          const timer = setTimeout(() => {
+            setCurrentPage(location.pathname);
+            setIsTransitioning(false);
+          }, 350); // Match animation duration
+          return () => clearTimeout(timer);
+        }
+      }, [location.pathname, currentPage]);
+  
   return (
-    <div className="min-h-screen w-full bg-[#fdf3e7]">
+    <div className="min-h-screen w-full bg-[#fdf3e7] relative overflow-hidden">
       <Navbar />
       <main className="w-full">
-        <Routes>
-          <Route path="/" element={<Homepage />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/product/:id" element={<ProductPage />} />
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/reviews" element={<Reviews />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+        {/* Current page (stays visible during transition) */}
+        <div className={`absolute inset-0 ${isTransitioning ? 'z-10' : 'z-20'}`}>
+          <Routes location={{ pathname: currentPage }}>
+            <Route path="/" element={<Homepage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/product/:id" element={<ProductPage />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/reviews" element={<Reviews />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </div>
+        
+        {/* New page (slides over current page) */}
+        {isTransitioning && (
+          <div className="absolute inset-0 z-30 animate-slide-in">
+            <Routes location={location}>
+              <Route path="/" element={<Homepage />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/product/:id" element={<ProductPage />} />
+              <Route path="/faq" element={<FAQ />} />
+              <Route path="/reviews" element={<Reviews />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+          </div>
+        )}
       </main>
     </div>
   );
