@@ -564,14 +564,14 @@ function Homepage() {
     <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-24 md:pt-20 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
-        className="absolute w-full h-full object-cover md:hidden z-0"
+        className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
         alt="Bee on honeycomb"
         src={LavendarImg}
       />
       {/* Desktop right-side image */}
       <div className="hidden md:block absolute right-0 top-0 w-1/2 h-full z-0">
         <img
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover shadow-2xl"
           alt="Close-up of a bee on a yellow flower"
           src={LavendarImg}
         />
@@ -625,14 +625,14 @@ function About() {
     <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-24 md:pt-20 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
-        className="absolute w-full h-full object-cover md:hidden z-0"
+        className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
         alt="Yellow Flight"
         src={YellowFlightImg}
       />
       {/* Desktop right-side image */}
       <div className="hidden md:block absolute right-0 top-0 w-1/2 h-full z-0">
         <img
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover shadow-2xl"
           alt="Yellow Flight"
           src={YellowFlightImg}
         />
@@ -716,14 +716,14 @@ function FAQ() {
     <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-24 md:pt-20 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
-        className="absolute w-full h-full object-cover md:hidden z-0"
+        className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
         alt="Purple background"
         src={PurpleImg}
       />
       {/* Desktop right-side image */}
       <div className="hidden md:block absolute right-0 top-0 w-1/2 h-full z-0">
         <img
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover shadow-2xl"
           alt="Purple background"
           src={PurpleImg}
         />
@@ -777,14 +777,14 @@ function Reviews() {
     <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-24 md:pt-20 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
-        className="absolute w-full h-full object-cover md:hidden z-0"
+        className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
         alt="Bee on ledge background"
         src={BeeOnLedgeImg}
       />
       {/* Desktop right-side image */}
       <div className="hidden md:block absolute right-0 top-0 w-1/2 h-full z-0">
         <img
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover shadow-2xl"
           alt="Bee on ledge background"
           src={BeeOnLedgeImg}
         />
