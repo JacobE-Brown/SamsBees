@@ -12,24 +12,24 @@ import BeeOnLedgeImg from "./assets/images/BeeOnLedge.png";
 const products = [
   {
     id: 1,
-    name: "Product Name",
-    description: "Honey 20oz",
+    name: "Pure Wildflower Honey",
+    description: "Premium 20oz jar of pure, raw honey sourced from local wildflowers. Rich, complex flavor with notes of clover, lavender, and sage. Perfect for tea, baking, or drizzling over your favorite foods.",
+    price: "$34.99",
+    imageUrl: HoneySpoonImg,
+  },
+  {
+    id: 2,
+    name: "Natural Beeswax",
+    description: "Pure, unprocessed beeswax harvested from our hives. Ideal for candle making, cosmetics, or wood finishing. Each block contains 1 pound of premium quality beeswax with natural honey aroma.",
     price: "$24.99",
     imageUrl: BeesWasImg,
   },
   {
-    id: 2,
-    name: "Product Name",
-    description: "Lorem Ipsum",
+    id: 3,
+    name: "Handcrafted Beeswax Candle",
+    description: "Elegant 8-inch beeswax candle handcrafted in our workshop. Burns clean and long-lasting with a subtle honey scent. Perfect for creating a warm, natural ambiance in any room.",
     price: "$19.99",
     imageUrl: CandleImg,
-  },
-  {
-    id: 3,
-    name: "Premium Honey",
-    description: "Wildflower Blend",
-    price: "$34.99",
-    imageUrl: HoneySpoonImg,
   },
 ];
 
@@ -48,18 +48,21 @@ const processItems = [
 // FAQ content data
 const faqSections = [
   {
-    title: "History of Sam's Honey",
+    title: "Frequently Asked Questions",
     items: [
-      "Donec auctor sodales aliquam. Suspendisse egestas ultrices lacinia",
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "Is your honey raw and unprocessed? Yes, our honey is completely raw and unprocessed, maintaining all its natural enzymes, vitamins, and health benefits.",
+      "Where are your beehives located? Our hives are located throughout the Treasure Valley in Idaho, ensuring we capture the unique flavors of local wildflowers.",
+      "Do you ship your products? Currently, we offer local pickup and delivery in the Boise area. We're working on expanding our shipping options.",
+      "How long does honey last? Raw honey never expires! It can crystallize over time, but this is natural and doesn't affect quality or taste.",
     ],
   },
   {
-    title: "Our Process",
+    title: "Beekeeping & Sustainability",
     items: [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-      "Donec auctor sodales aliquam. Suspendisse egestas ultrices lacinia",
+      "How do you protect the bees? We use organic beekeeping methods, avoid harmful pesticides, and ensure our hives have access to diverse, pesticide-free forage areas.",
+      "What makes your beeswax candles special? Our candles are made from pure beeswax harvested from our hives, burning cleaner and longer than paraffin candles.",
+      "Do you offer beekeeping classes? Yes! We offer seasonal beekeeping workshops for beginners interested in starting their own hives.",
+      "How can I support local beekeeping? Purchasing our products directly supports local beekeeping and helps maintain healthy bee populations in our area.",
     ],
   },
 ];
@@ -158,7 +161,7 @@ const reviewPageData = [
   },
 ];
 
-function ProductPage() {
+function ProductPage({ addToCart }: { addToCart: (product: any) => void }) {
   const { id } = useParams();
   const product = products.find((p) => p.id === parseInt(id || "1"));
 
@@ -179,7 +182,7 @@ function ProductPage() {
 
   return (
     <div className="bg-[#fdf3e7] min-h-screen pt-32 md:pt-28">
-      <div className="container mx-auto px-4 md:px-8">
+      <div className="container mx-auto px-4 md:px-8 py-8">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
             {/* Product Image */}
@@ -194,7 +197,7 @@ function ProductPage() {
             </div>
 
             {/* Product Details */}
-            <div className="flex flex-col justify-center">
+            <div>
               <div className="bg-[#fff7edbd] rounded-[13px] backdrop-blur-[2.5px] p-6 md:p-8">
                 <h1 className="font-extrabold italic text-[#77404b] text-3xl md:text-4xl lg:text-5xl mb-4">
                   {product.name}
@@ -208,12 +211,19 @@ function ProductPage() {
 
                 {/* Action Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <button className="bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-8 py-4 rounded-[9px] border-2 border-yellow-900 shadow-md transition-colors">
+                  <button 
+                    onClick={() => addToCart(product)}
+                    className="bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-8 py-4 rounded-[9px] border-2 border-yellow-900 shadow-md transition-colors"
+                  >
                     Add to Cart
                   </button>
-                  <button className="bg-transparent border-2 border-[#7c4a4a] text-[#7c4a4a] hover:bg-[#7c4a4a] hover:text-yellow-50 font-black italic text-lg px-8 py-4 rounded-[9px] transition-colors">
-                    Add to Wishlist
-                  </button>
+                  <Link
+                    to="/cart"
+                    className="bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-8 py-4 rounded-[9px] border-2 border-yellow-900 shadow-md transition-colors text-center flex items-center justify-center gap-2"
+                  >
+                    <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-5 h-5" />
+                    Go to Cart
+                  </Link>
                 </div>
 
                 {/* Back to Products */}
@@ -302,19 +312,37 @@ function ProductPage() {
   );
 }
 
-function Products() {
+function Products({ addToCart, cart }: { addToCart: (product: any) => void; cart: Array<{id: number, name: string, price: string, imageUrl: string, quantity: number}> }) {
   return (
-    <div className="bg-[#fdf3e7] min-h-screen pt-32 md:pt-28 flex items-center">
-      <div className="container mx-auto px-4 md:px-8 w-full">
+    <div className="bg-[#fdf3e7] min-h-screen pt-32 md:pt-28">
+      <div className="container mx-auto px-4 md:px-8 w-full py-8">
         {/* Title Section - Desktop only */}
         <div className="hidden md:block w-full max-w-4xl mx-auto mb-8">
           <div className="bg-[#fff7edbd] rounded-[13px] shadow-[3px_4px_4px_#00000040] backdrop-blur-[2.5px] p-8">
-            <div className="text-center">
+            <div className="flex justify-between items-center">
               <h1 className="font-extrabold italic text-[#77404b] text-4xl md:text-5xl drop-shadow">
                 Our Products
               </h1>
+              <Link
+                to="/cart"
+                className="inline-block bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-6 py-3 rounded-[9px] border-2 border-yellow-900 shadow-md transition-colors flex items-center gap-2"
+              >
+                <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-5 h-5" />
+                Go to Cart ({cart.reduce((total, item) => total + item.quantity, 0)} items)
+              </Link>
             </div>
           </div>
+        </div>
+
+        {/* Mobile Cart Button */}
+        <div className="md:hidden mb-6 text-center">
+          <Link
+            to="/cart"
+            className="inline-block bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-6 py-3 rounded-[9px] border-2 border-yellow-900 shadow-md transition-colors flex items-center gap-2"
+          >
+            <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-5 h-5" />
+            Go to Cart ({cart.reduce((total, item) => total + item.quantity, 0)} items)
+          </Link>
         </div>
 
         {/* Mobile Products List */}
@@ -347,11 +375,15 @@ function Products() {
                       {product.name}
                     </h3>
                     <div className="flex items-center gap-2">
-                      <button className="w-8 h-8 bg-red-400 rounded-full flex items-center justify-center text-white hover:bg-red-500 transition-colors">
-                        ♥
-                      </button>
-                      <button className="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
-                        🛒
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          addToCart(product);
+                        }}
+                        className="bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-bold text-sm px-3 py-1 rounded border border-yellow-900 transition-colors flex items-center gap-1"
+                      >
+                        <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-4 h-4" />
+                        Add
                       </button>
                     </div>
                   </div>
@@ -395,11 +427,15 @@ function Products() {
                       {product.name}
                     </h3>
                     <div className="flex items-center gap-2">
-                      <button className="w-10 h-10 bg-red-400 rounded-full flex items-center justify-center text-white hover:bg-red-500 transition-colors">
-                        ♥
-                      </button>
-                      <button className="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
-                        🛒
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          addToCart(product);
+                        }}
+                        className="bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-bold text-sm px-3 py-1 rounded border border-yellow-900 transition-colors flex items-center gap-1"
+                      >
+                        <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-4 h-4" />
+                        Add
                       </button>
                     </div>
                   </div>
@@ -419,7 +455,7 @@ function Products() {
   );
 }
 
-function Navbar() {
+function Navbar({ cart }: { cart: Array<{id: number, name: string, price: string, imageUrl: string, quantity: number}> }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const navLinks = [
@@ -433,12 +469,14 @@ function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 w-full flex items-center justify-between px-7 pt-6 pb-2 bg-[#7c4a4a] border-b-4 border-yellow-600 md:px-10 md:py-6 md:bg-[#7c4a4a] md:border-b-4 md:border-yellow-600 z-50 shadow-2xl">
       <Link to="/" className="relative group focus:outline-none">
-        <span className="block font-bold text-[#ff9f00] text-[38.6px] leading-[26.9px]">
-          SAM'S
-        </span>
-        <span className="block italic text-[#ff9f00] text-[21.3px] leading-[22.4px]">
-          BEES
-        </span>
+        <div className="text-right">
+          <div className="font-bold text-[#ff9f00] text-[48px] leading-[40px] tracking-wide" style={{ fontFamily: 'Agbalumo, serif' }}>
+            SAM'S
+          </div>
+          <div className="italic text-[#ff9f00] text-[28px] leading-[30px] ml-2" style={{ fontFamily: 'ABeeZee, sans-serif' }}>
+            BEES
+          </div>
+        </div>
       </Link>
       {/* Desktop menu */}
       <div className="hidden md:flex items-center gap-8">
@@ -455,19 +493,43 @@ function Navbar() {
             {link.label}
           </Link>
         ))}
-      </div>
-      {/* Mobile icons and menu button */}
-      <div className="flex items-center gap-4 md:hidden">
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="w-8 h-8 flex items-center justify-center focus:outline-none"
+        <Link
+          to="/cart"
+          className="relative font-bold text-lg hover:text-yellow-300 hover:scale-110 transition-all duration-200 transform px-4 py-3 rounded-lg text-yellow-50 hover:bg-[#6a3f47] flex items-center gap-2"
         >
-          {/* Hamburger icon */}
-          <span className="block w-6 h-1 bg-yellow-400 mb-1 rounded"></span>
-          <span className="block w-6 h-1 bg-yellow-400 mb-1 rounded"></span>
-          <span className="block w-6 h-1 bg-yellow-400 rounded"></span>
-        </button>
+          <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-6 h-6" />
+          Cart
+          {cart.length > 0 && (
+            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">
+              {cart.reduce((total, item) => total + item.quantity, 0)}
+            </span>
+          )}
+        </Link>
       </div>
+              {/* Mobile icons and menu button */}
+        <div className="flex items-center gap-4 md:hidden">
+          <Link
+            to="/cart"
+            className="relative text-yellow-50 hover:text-yellow-300 transition-colors flex items-center gap-2"
+          >
+            <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-5 h-5" />
+            Cart
+            {cart.length > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                {cart.reduce((total, item) => total + item.quantity, 0)}
+              </span>
+            )}
+          </Link>
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="w-8 h-8 flex items-center justify-center focus:outline-none"
+          >
+            {/* Hamburger icon */}
+            <span className="block w-6 h-1 bg-yellow-400 mb-1 rounded"></span>
+            <span className="block w-6 h-1 bg-yellow-400 mb-1 rounded"></span>
+            <span className="block w-6 h-1 bg-yellow-400 rounded"></span>
+          </button>
+        </div>
       {/* Mobile menu dropdown */}
       {menuOpen && (
         <div className="absolute top-full left-0 w-full bg-[#7c4a4a] flex flex-col items-center py-4 gap-4 md:hidden z-30 shadow-2xl border-t-2 border-yellow-600">
@@ -493,8 +555,9 @@ function Navbar() {
 
 function Homepage() {
   const whatWeDoItems = [
-    "Donec auctor sodales aliquam. Suspendisse egestas ultrices lacinia",
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "We harvest pure, raw honey from our local beehives using sustainable beekeeping practices that protect our precious bee population.",
+    "Our honey is carefully filtered and bottled without any additives, preservatives, or processing - just pure nature in every jar.",
+    "We also create handcrafted beeswax candles and natural beeswax products that support local beekeeping and environmental conservation.",
   ];
 
   return (
@@ -805,6 +868,333 @@ function Reviews() {
   );
 }
 
+function Cart({ cart, removeFromCart, updateQuantity, getCartTotal }: { 
+  cart: Array<{id: number, name: string, price: string, imageUrl: string, quantity: number}>;
+  removeFromCart: (id: number) => void;
+  updateQuantity: (id: number, quantity: number) => void;
+  getCartTotal: () => number;
+}) {
+  return (
+    <div className="bg-[#fdf3e7] min-h-screen pt-32 md:pt-28 flex items-center">
+      <div className="container mx-auto px-4 md:px-8 w-full">
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-[#fff7edbd] rounded-[13px] backdrop-blur-[2.5px] p-6 md:p-8 mb-8">
+            <div className="flex justify-between items-center mb-8">
+              <button
+                onClick={() => window.history.back()}
+                className="bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-6 py-3 rounded-[9px] border-2 border-yellow-900 transition-colors flex items-center gap-2"
+              >
+                ← Back
+              </button>
+              <h1 className="font-extrabold italic text-[#77404b] text-3xl md:text-4xl">
+                Your Cart
+              </h1>
+              <div className="w-24"></div> {/* Spacer to center the title */}
+            </div>
+            
+            {cart.length === 0 ? (
+              <div className="text-center py-12">
+                <p className="text-gray-600 text-lg mb-4">Your cart is empty</p>
+                <Link
+                  to="/products"
+                  className="inline-block bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-6 py-3 rounded-[9px] border-2 border-yellow-900 transition-colors"
+                >
+                  Continue Shopping
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                {cart.map((item) => (
+                  <div key={item.id} className="flex items-center gap-4 p-4 bg-white rounded-lg border-2 border-[#ecb7b1]">
+                    <div className="w-20 h-20 bg-gray-200 rounded-lg overflow-hidden flex-shrink-0">
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-lg text-[#592721]">{item.name}</h3>
+                      <p className="text-gray-600">{item.price}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                        className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center hover:bg-gray-400 transition-colors"
+                      >
+                        -
+                      </button>
+                      <span className="w-8 text-center font-semibold">{item.quantity}</span>
+                      <button
+                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                        className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center hover:bg-gray-400 transition-colors"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <button
+                      onClick={() => removeFromCart(item.id)}
+                      className="text-red-500 hover:text-red-700 transition-colors"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+                
+                <div className="border-t-2 border-[#ecb7b1] pt-6">
+                  <div className="flex justify-between items-center mb-6">
+                    <span className="font-bold text-xl text-[#592721]">Total:</span>
+                    <span className="font-bold text-xl text-[#592721]">${getCartTotal().toFixed(2)}</span>
+                  </div>
+                  <Link
+                    to="/checkout"
+                    className="w-full bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg py-3 rounded-[9px] border-2 border-yellow-900 transition-colors text-center block"
+                  >
+                    Proceed to Checkout
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Checkout({ cart, getCartTotal }: { 
+  cart: Array<{id: number, name: string, price: string, imageUrl: string, quantity: number}>;
+  getCartTotal: () => number;
+}) {
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    phone: '',
+    address: '',
+    city: '',
+    state: '',
+    zipCode: '',
+    cardNumber: '',
+    expiryDate: '',
+    cvv: ''
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // In a real app, this would process the payment
+    window.location.href = '/confirmation';
+  };
+
+  return (
+    <div className="bg-[#fdf3e7] min-h-screen pt-32 md:pt-28 flex items-center">
+      <div className="container mx-auto px-4 md:px-8 w-full">
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-[#fff7edbd] rounded-[13px] backdrop-blur-[2.5px] p-6 md:p-8">
+            <h1 className="font-extrabold italic text-[#77404b] text-3xl md:text-4xl text-center mb-8">
+              Checkout
+            </h1>
+            
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Order Summary */}
+              <div className="bg-white rounded-lg p-4 border-2 border-[#ecb7b1]">
+                <h2 className="font-bold text-xl text-[#592721] mb-4">Order Summary</h2>
+                <div className="space-y-2">
+                  {cart.map((item) => (
+                    <div key={item.id} className="flex justify-between">
+                      <span className="text-gray-700">{item.name} x {item.quantity}</span>
+                      <span className="font-semibold">{item.price}</span>
+                    </div>
+                  ))}
+                  <div className="border-t pt-2 mt-4">
+                    <div className="flex justify-between font-bold text-lg">
+                      <span>Total:</span>
+                      <span>${getCartTotal().toFixed(2)}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Shipping Information */}
+              <div className="bg-white rounded-lg p-4 border-2 border-[#ecb7b1] opacity-50">
+                <h2 className="font-bold text-xl text-[#592721] mb-4">Shipping Information</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    name="fullName"
+                    placeholder="Full Name"
+                    value={formData.fullName}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone Number"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                  <input
+                    type="text"
+                    name="address"
+                    placeholder="Street Address"
+                    value={formData.address}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                  <input
+                    type="text"
+                    name="city"
+                    placeholder="City"
+                    value={formData.city}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                  <input
+                    type="text"
+                    name="state"
+                    placeholder="State"
+                    value={formData.state}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                  <input
+                    type="text"
+                    name="zipCode"
+                    placeholder="ZIP Code"
+                    value={formData.zipCode}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                </div>
+                <p className="text-gray-500 text-sm mt-2">Shipping information is disabled for demo purposes</p>
+              </div>
+
+              {/* Payment Information */}
+              <div className="bg-white rounded-lg p-4 border-2 border-[#ecb7b1] opacity-50">
+                <h2 className="font-bold text-xl text-[#592721] mb-4">Payment Information</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    name="cardNumber"
+                    placeholder="Card Number"
+                    value={formData.cardNumber}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                  <input
+                    type="text"
+                    name="expiryDate"
+                    placeholder="MM/YY"
+                    value={formData.expiryDate}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                  <input
+                    type="text"
+                    name="cvv"
+                    placeholder="CVV"
+                    value={formData.cvv}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#7c4a4a] bg-gray-100"
+                    disabled
+                  />
+                </div>
+                <p className="text-gray-500 text-sm mt-2">Payment processing is disabled for demo purposes</p>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg py-3 rounded-[9px] border-2 border-yellow-900 transition-colors"
+              >
+                Place Order
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Confirmation() {
+  return (
+    <div className="bg-[#fdf3e7] min-h-screen pt-32 md:pt-28 flex items-center">
+      <div className="container mx-auto px-4 md:px-8 w-full">
+        <div className="max-w-2xl mx-auto text-center">
+          <div className="bg-[#fff7edbd] rounded-[13px] backdrop-blur-[2.5px] p-8 md:p-12">
+            <div className="text-6xl mb-6">🎉</div>
+            <h1 className="font-extrabold italic text-[#77404b] text-3xl md:text-4xl mb-6">
+              Order Confirmed!
+            </h1>
+            <p className="text-gray-700 text-lg mb-8">
+              Thank you for your order! Your honey products are being prepared and will be shipped to you soon.
+            </p>
+            <div className="bg-white rounded-lg p-6 border-2 border-[#ecb7b1] mb-8">
+              <h2 className="font-bold text-xl text-[#592721] mb-4">What's Next?</h2>
+              <div className="space-y-3 text-left">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">📦</span>
+                  <span className="text-gray-700">We'll pack your order with care</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">🚚</span>
+                  <span className="text-gray-700">Your package will be shipped within 2-3 business days</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">📧</span>
+                  <span className="text-gray-700">You'll receive tracking information via email</span>
+                </div>
+              </div>
+            </div>
+            <div className="space-y-4">
+              <Link
+                to="/"
+                className="inline-block bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-8 py-3 rounded-[9px] border-2 border-yellow-900 transition-colors"
+              >
+                Return to Home
+              </Link>
+              <div>
+                <Link
+                  to="/products"
+                  className="text-[#7c4a4a] hover:text-[#6a3f47] font-semibold underline transition-colors"
+                >
+                  Continue Shopping
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -973,8 +1363,43 @@ function App() {
   const [currentPage, setCurrentPage] = useState(location.pathname);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isGoingBack, setIsGoingBack] = useState(false);
+  const [cart, setCart] = useState<Array<{id: number, name: string, price: string, imageUrl: string, quantity: number}>>([]);
   const previousPageRef = useRef(location.pathname);
   const pageHistoryRef = useRef<string[]>([]);
+
+  // Update page title based on current route
+  useEffect(() => {
+    const getPageTitle = (pathname: string) => {
+      switch (pathname) {
+        case '/':
+          return 'Home';
+        case '/products':
+          return 'Products';
+        case '/about':
+          return 'About Us';
+        case '/faq':
+          return 'FAQ';
+        case '/reviews':
+          return 'Reviews';
+        case '/contact':
+          return 'Contact Us';
+        case '/cart':
+          return 'Cart';
+        case '/checkout':
+          return 'Checkout';
+        case '/confirmation':
+          return 'Order Confirmation';
+        default:
+          if (pathname.startsWith('/product/')) {
+            return 'Product Details';
+          }
+          return 'Page';
+      }
+    };
+
+    const pageTitle = getPageTitle(location.pathname);
+    document.title = `Sam's Bees: ${pageTitle}`;
+  }, [location.pathname]);
   
   useEffect(() => {
     if (location.pathname !== currentPage) {
@@ -1001,18 +1426,58 @@ function App() {
     
     previousPageRef.current = location.pathname;
   }, [location.pathname, currentPage]);
-  
+
+  const addToCart = (product: any) => {
+    setCart(prev => {
+      const existingItem = prev.find(item => item.id === product.id);
+      if (existingItem) {
+        return prev.map(item => 
+          item.id === product.id 
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+      return [...prev, { ...product, quantity: 1 }];
+    });
+  };
+
+  const removeFromCart = (productId: number) => {
+    setCart(prev => prev.filter(item => item.id !== productId));
+  };
+
+  const updateQuantity = (productId: number, quantity: number) => {
+    if (quantity <= 0) {
+      removeFromCart(productId);
+    } else {
+      setCart(prev => prev.map(item => 
+        item.id === productId 
+          ? { ...item, quantity }
+          : item
+      ));
+    }
+  };
+
+  const getCartTotal = () => {
+    return cart.reduce((total, item) => {
+      const price = parseFloat(item.price.replace('$', ''));
+      return total + (price * item.quantity);
+    }, 0);
+  };
+
   return (
-    <div className="min-h-screen w-full bg-[#fdf3e7] relative overflow-hidden">
-      <Navbar />
+    <div className="min-h-screen w-full bg-[#fdf3e7] relative">
+      <Navbar cart={cart} />
       <main className="w-full">
         {/* Background page (target page when going back, current page when going forward) */}
         <div className={`absolute inset-0 ${isTransitioning ? 'z-10' : 'z-20'}`}>
           <Routes location={{ pathname: isTransitioning && isGoingBack ? location.pathname : currentPage }}>
             <Route path="/" element={<Homepage />} />
             <Route path="/about" element={<About />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/product/:id" element={<ProductPage />} />
+            <Route path="/products" element={<Products addToCart={addToCart} cart={cart} />} />
+            <Route path="/product/:id" element={<ProductPage addToCart={addToCart} />} />
+            <Route path="/cart" element={<Cart cart={cart} removeFromCart={removeFromCart} updateQuantity={updateQuantity} getCartTotal={getCartTotal} />} />
+            <Route path="/checkout" element={<Checkout cart={cart} getCartTotal={getCartTotal} />} />
+            <Route path="/confirmation" element={<Confirmation />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/reviews" element={<Reviews />} />
             <Route path="/contact" element={<Contact />} />
@@ -1025,8 +1490,11 @@ function App() {
             <Routes location={location}>
               <Route path="/" element={<Homepage />} />
               <Route path="/about" element={<About />} />
-              <Route path="/products" element={<Products />} />
-              <Route path="/product/:id" element={<ProductPage />} />
+              <Route path="/products" element={<Products addToCart={addToCart} cart={cart} />} />
+              <Route path="/product/:id" element={<ProductPage addToCart={addToCart} />} />
+              <Route path="/cart" element={<Cart cart={cart} removeFromCart={removeFromCart} updateQuantity={updateQuantity} getCartTotal={getCartTotal} />} />
+              <Route path="/checkout" element={<Checkout cart={cart} getCartTotal={getCartTotal} />} />
+              <Route path="/confirmation" element={<Confirmation />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/reviews" element={<Reviews />} />
               <Route path="/contact" element={<Contact />} />
@@ -1040,8 +1508,11 @@ function App() {
             <Routes location={{ pathname: currentPage }}>
               <Route path="/" element={<Homepage />} />
               <Route path="/about" element={<About />} />
-              <Route path="/products" element={<Products />} />
-              <Route path="/product/:id" element={<ProductPage />} />
+              <Route path="/products" element={<Products addToCart={addToCart} cart={cart} />} />
+              <Route path="/product/:id" element={<ProductPage addToCart={addToCart} />} />
+              <Route path="/cart" element={<Cart cart={cart} removeFromCart={removeFromCart} updateQuantity={updateQuantity} getCartTotal={getCartTotal} />} />
+              <Route path="/checkout" element={<Checkout cart={cart} getCartTotal={getCartTotal} />} />
+              <Route path="/confirmation" element={<Confirmation />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/reviews" element={<Reviews />} />
               <Route path="/contact" element={<Contact />} />
