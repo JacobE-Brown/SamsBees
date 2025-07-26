@@ -7,6 +7,7 @@ import BeesWasImg from "./assets/images/BeesWax.jpg";
 import CandleImg from "./assets/images/Candle.jpg";
 import HoneySpoonImg from "./assets/images/HoneySpoon.jpg";
 import BeeOnLedgeImg from "./assets/images/BeeOnLedge.png";
+import moreImg from "./assets/images/more.png";
 
 // Product data for mapping
 const products = [
@@ -467,7 +468,7 @@ function Navbar({ cart }: { cart: Array<{id: number, name: string, price: string
     { to: "/contact", label: "Contact Us" },
   ];
   return (
-    <nav className="fixed top-0 left-0 right-0 w-full flex items-center justify-between px-7 pt-6 pb-2 bg-[#7c4a4a] border-b-4 border-yellow-600 md:px-10 md:py-6 md:bg-[#7c4a4a] md:border-b-4 md:border-yellow-600 z-50 shadow-2xl">
+    <nav className="fixed top-0 left-0 right-0 w-full flex items-center justify-between px-7 pt-8 pb-2 bg-[#7c4a4a] border-b-4 border-yellow-600 md:px-10 md:py-8 md:bg-[#7c4a4a] md:border-b-4 md:border-yellow-600 z-50 shadow-2xl">
       <Link to="/" className="relative group focus:outline-none">
         <div className="text-right">
           <div className="font-bold text-[#ff9f00] text-[48px] leading-[40px] tracking-wide" style={{ fontFamily: 'Agbalumo, serif' }}>
@@ -524,10 +525,7 @@ function Navbar({ cart }: { cart: Array<{id: number, name: string, price: string
             onClick={() => setMenuOpen(!menuOpen)}
             className="w-8 h-8 flex items-center justify-center focus:outline-none"
           >
-            {/* Hamburger icon */}
-            <span className="block w-6 h-1 bg-yellow-400 mb-1 rounded"></span>
-            <span className="block w-6 h-1 bg-yellow-400 mb-1 rounded"></span>
-            <span className="block w-6 h-1 bg-yellow-400 rounded"></span>
+            <img src={moreImg} alt="Menu" className="w-6 h-6" />
           </button>
         </div>
       {/* Mobile menu dropdown */}
@@ -561,7 +559,7 @@ function Homepage() {
   ];
 
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-24 md:pt-20 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-28 md:pt-24 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
@@ -622,7 +620,7 @@ function Homepage() {
 
 function About() {
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-24 md:pt-20 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-28 md:pt-24 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
@@ -713,7 +711,7 @@ function About() {
 
 function FAQ() {
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-24 md:pt-20 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-28 md:pt-24 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
@@ -774,7 +772,7 @@ function FAQ() {
 
 function Reviews() {
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-24 md:pt-20 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-28 md:pt-24 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
