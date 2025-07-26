@@ -621,7 +621,7 @@ function Homepage() {
 
 function About() {
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-28 md:pt-24 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-36 md:pt-32 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
@@ -712,7 +712,7 @@ function About() {
 
 function FAQ() {
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-28 md:pt-24 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-36 md:pt-32 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
@@ -773,7 +773,7 @@ function FAQ() {
 
 function Reviews() {
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-28 md:pt-24 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-36 md:pt-32 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
@@ -1220,7 +1220,7 @@ function Contact() {
   };
 
   return (
-    <div className="bg-[#fdf3e7] min-h-screen pt-32 md:pt-28">
+    <div className="bg-[#fdf3e7] min-h-screen pt-40 md:pt-36">
       <div className="container mx-auto px-4 md:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Contact Title */}
