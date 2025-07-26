@@ -316,8 +316,8 @@ function ProductPage({ addToCart }: { addToCart: (product: any) => void }) {
 
 function Products({ addToCart, cart }: { addToCart: (product: any) => void; cart: Array<{id: number, name: string, price: string, imageUrl: string, quantity: number}> }) {
   return (
-    <div className="bg-[#fdf3e7] min-h-screen pt-32 md:pt-28">
-      <div className="container mx-auto px-4 md:px-8 w-full py-8">
+    <div className="bg-[#fdf3e7] min-h-screen pt-32 md:pt-28 overflow-hidden flex items-center">
+      <div className="container mx-auto px-4 md:px-8 w-full">
         {/* Title Section - Desktop only */}
         <div className="hidden md:block w-full max-w-4xl mx-auto mb-8">
           <div className="bg-[#fff7edbd] rounded-[13px] shadow-[3px_4px_4px_#00000040] backdrop-blur-[2.5px] p-8">
@@ -621,7 +621,7 @@ function Homepage() {
 
 function About() {
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-36 md:pt-32 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-44 md:pt-40 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
@@ -712,7 +712,7 @@ function About() {
 
 function FAQ() {
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-36 md:pt-32 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-44 md:pt-40 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
@@ -773,7 +773,7 @@ function FAQ() {
 
 function Reviews() {
   return (
-    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-36 md:pt-32 overflow-hidden flex items-center">
+    <div className="relative w-full min-h-screen bg-[#fdf3e7] pt-44 md:pt-40 overflow-hidden flex items-center">
       {/* Mobile full background image */}
       <img
         className="absolute w-full h-full object-cover md:hidden z-0 shadow-2xl"
@@ -1220,22 +1220,24 @@ function Contact() {
   };
 
   return (
-    <div className="bg-[#fdf3e7] min-h-screen pt-40 md:pt-36">
-      <div className="container mx-auto px-4 md:px-8">
+    <div className="bg-[#fdf3e7] min-h-screen pt-40 md:pt-36 overflow-hidden flex items-center">
+      <div className="container mx-auto px-4 md:px-8 w-full">
         <div className="max-w-4xl mx-auto">
           {/* Contact Title */}
-          <div className="text-center mb-8">
-            <h1 className="font-extrabold italic text-[#77404b] text-4xl md:text-5xl mb-4">
-              Contact Us
-            </h1>
-            <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-              Have questions about our honey products? We'd love to hear from
-              you! Send us a message and we'll respond as soon as possible.
-            </p>
+          <div className="bg-[#fff7edbd] rounded-[13px] shadow-[3px_4px_4px_#00000040] backdrop-blur-[2.5px] p-8 mb-12">
+            <div className="text-center">
+              <h1 className="font-extrabold italic text-[#77404b] text-4xl md:text-5xl drop-shadow mb-4">
+                Contact Us
+              </h1>
+              <p className="text-lg text-gray-700 max-w-2xl mx-auto">
+                Have questions about our honey products? We'd love to hear from
+                you! Send us a message and we'll respond as soon as possible.
+              </p>
+            </div>
           </div>
 
           {/* Contact Form */}
-          <div className="bg-[#fff7edbd] rounded-[13px] backdrop-blur-[2.5px] p-6 md:p-8">
+          <div className="bg-[#fff7edbd] rounded-[13px] backdrop-blur-[2.5px] p-6 md:p-8 mt-8">
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Name and Email Row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
