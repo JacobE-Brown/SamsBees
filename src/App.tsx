@@ -8,6 +8,7 @@ import CandleImg from "./assets/images/Candle.jpg";
 import HoneySpoonImg from "./assets/images/HoneySpoon.jpg";
 import BeeOnLedgeImg from "./assets/images/BeeOnLedge.png";
 import moreImg from "./assets/images/more.png";
+import shoppingCartImg from "./assets/images/shopping-cart.png";
 
 // Product data for mapping
 const products = [
@@ -328,7 +329,7 @@ function Products({ addToCart, cart }: { addToCart: (product: any) => void; cart
                 to="/cart"
                 className="inline-block bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-6 py-3 rounded-[9px] border-2 border-yellow-900 shadow-md transition-colors flex items-center gap-2"
               >
-                <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-5 h-5" />
+                <img src={shoppingCartImg} alt="Cart" className="w-5 h-5" />
                 Go to Cart ({cart.reduce((total, item) => total + item.quantity, 0)} items)
               </Link>
             </div>
@@ -341,7 +342,7 @@ function Products({ addToCart, cart }: { addToCart: (product: any) => void; cart
             to="/cart"
             className="inline-block bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-black italic text-lg px-6 py-3 rounded-[9px] border-2 border-yellow-900 shadow-md transition-colors flex items-center gap-2"
           >
-            <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-5 h-5" />
+            <img src={shoppingCartImg} alt="Cart" className="w-5 h-5" />
             Go to Cart ({cart.reduce((total, item) => total + item.quantity, 0)} items)
           </Link>
         </div>
@@ -383,7 +384,7 @@ function Products({ addToCart, cart }: { addToCart: (product: any) => void; cart
                         }}
                         className="bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-bold text-sm px-3 py-1 rounded border border-yellow-900 transition-colors flex items-center gap-1"
                       >
-                        <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-4 h-4" />
+                        <img src={shoppingCartImg} alt="Cart" className="w-4 h-4" />
                         Add
                       </button>
                     </div>
@@ -435,7 +436,7 @@ function Products({ addToCart, cart }: { addToCart: (product: any) => void; cart
                         }}
                         className="bg-[#7c4a4a] hover:bg-[#6a3f47] text-yellow-50 font-bold text-sm px-3 py-1 rounded border border-yellow-900 transition-colors flex items-center gap-1"
                       >
-                        <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-4 h-4" />
+                        <img src={shoppingCartImg} alt="Cart" className="w-4 h-4" />
                         Add
                       </button>
                     </div>
@@ -498,7 +499,7 @@ function Navbar({ cart }: { cart: Array<{id: number, name: string, price: string
           to="/cart"
           className="relative font-bold text-lg hover:text-yellow-300 hover:scale-110 transition-all duration-200 transform px-4 py-3 rounded-lg text-yellow-50 hover:bg-[#6a3f47] flex items-center gap-2"
         >
-          <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-6 h-6" />
+          <img src={shoppingCartImg} alt="Cart" className="w-6 h-6" />
           Cart
           {cart.length > 0 && (
             <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">
@@ -513,7 +514,7 @@ function Navbar({ cart }: { cart: Array<{id: number, name: string, price: string
             to="/cart"
             className="relative text-yellow-50 hover:text-yellow-300 transition-colors flex items-center gap-2"
           >
-            <img src="/src/assets/images/shopping-cart.png" alt="Cart" className="w-5 h-5" />
+            <img src={shoppingCartImg} alt="Cart" className="w-5 h-5" />
             Cart
             {cart.length > 0 && (
               <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
@@ -1363,7 +1364,6 @@ function App() {
   const [isGoingBack, setIsGoingBack] = useState(false);
   const [cart, setCart] = useState<Array<{id: number, name: string, price: string, imageUrl: string, quantity: number}>>([]);
   const previousPageRef = useRef(location.pathname);
-  const pageHistoryRef = useRef<string[]>([]);
 
   // Update page title based on current route
   useEffect(() => {
@@ -1404,8 +1404,6 @@ function App() {
       // Determine if this is a back navigation
       // Check if we're going from a specific product back to products list
       const isProductToProducts = currentPage.startsWith('/product/') && location.pathname === '/products';
-      // Check if we're going from products list to a specific product (forward)
-      const isProductsToProduct = currentPage === '/products' && location.pathname.startsWith('/product/');
       
       // For dynamic routes, treat as forward navigation unless explicitly going back to parent
       const isBackward = isProductToProducts;
